@@ -30,7 +30,7 @@ config/settings.json (paths + rules)         v
                                      board/board_template.html  --(data injected)-->  output/routine_health_board.html
                                                                                        output/ALERTS.md  + Windows toast
 
-Scheduler: Task Scheduler (every 15 min) -> scheduler/run_collector_hidden.vbs -> collector (hidden window, log per run)
+Scheduler: Task Scheduler (every 15 min) -> windows-task-runner -> collector (no console window, log per run)
 ```
 
 ## Tech stack
@@ -38,7 +38,7 @@ Scheduler: Task Scheduler (every 15 min) -> scheduler/run_collector_hidden.vbs -
 - **PowerShell** (Windows PowerShell 5.1 compatible): `Get-ScheduledTask` / `Get-ScheduledTaskInfo`, file-system checks, JSON state
 - **Single-file HTML dashboard** (vanilla JavaScript, no build step, works from `file://`): filters, sortable columns, dark mode
 - **Windows toast notifications** through the WinRT notification API
-- **VBScript launcher** so scheduled runs never show (or lose) a console window
+- **[windows-task-runner](https://github.com/DylanKSCM/windows-task-runner)**, a separate Python launcher, so scheduled runs have no console window to close by accident
 - **JSON config** for the routine registry, fixes, paths and rules
 
 ## Screenshots
@@ -78,7 +78,13 @@ It writes `demo_output/routine_health_board.html` and `demo_output/ALERTS.md`.
 1. List your routines in `config/routines.json`: Task Scheduler task name or agent routine id, the output file to check, and how old the last run and the output may be.
 2. Point `base` in `config/settings.json` at the folder those output globs are relative to.
 3. Keep `config/agent_roster.json` current. Agent apps usually keep run history in their own store, so a small daily "roster refresh" routine rewrites it.
-4. Schedule `wscript.exe scheduler\run_collector_hidden.vbs` every 15 minutes and open `output/routine_health_board.html`.
+4. Schedule the collector every 15 minutes with [windows-task-runner](https://github.com/DylanKSCM/windows-task-runner), then open `output/routine_health_board.html`. Set the task's action to:
+
+| Field | Value |
+|---|---|
+| Program | `C:\path\to\pythonw.exe` |
+| Arguments | `-I "C:\path\to\run_no_window.py" --log "logs\collect_{stamp}.log" --latest "logs\collect_latest.txt" -- powershell.exe -NoProfile -ExecutionPolicy Bypass -File "collector\collect_routine_health.ps1"` |
+| Start in | the folder of this repo |
 
 ### Configurable rules (`config/settings.json`)
 
@@ -107,7 +113,6 @@ board/board_template.html              the dashboard shell; data is injected at 
 config/settings.json                   paths and rules
 config/routines.json                   the registry: what to watch, what healthy means, how to fix it
 config/agent_roster.json               example agent-routine roster snapshot
-scheduler/run_collector_hidden.vbs     hidden-window launcher for Task Scheduler
 demo/run_demo.ps1                      end-to-end demo on synthetic data
 sample_data/demo_scenario.json         the synthetic scenario
 docs/                                  screenshot and example alert log
