@@ -1,0 +1,139 @@
+{
+  "_comment": "Registry for the Routine Health Board (synthetic example). fleet: windows = Task Scheduler job, agent = scheduled AI-agent routine. output is a glob relative to base (settings.json), with date tokens {YYYY} {Mon} {MM-DD} {YYYY-MM-DD}; null = no output check. maxAgeHours = how stale the LAST RUN may be before the routine is called missed. freshHours = how old the OUTPUT may be before it is called stale. exitWarn/exitSkip override the default non-zero-is-fail rule.",
+  "_fixes_comment": "What to DO when a routine goes bad. Keyed by routine id; _default_windows / _default_agent cover anything without an entry. The alerter puts the first sentence in the toast and the whole thing in ALERTS.md, so lead with the single most useful action.",
+  "fixes": {
+    "_default_windows": "Open the newest log under the task's own project folder, then re-run the task from Task Scheduler once the cause is clear.",
+    "_default_agent": "Open the routine <task> in the agent app's routines list and run it once by hand to watch the failure live.",
+    "vendor-po-recon": "Check that today's supplier PO export landed before the recon ran. The task exits 0 even when it reconciles yesterday's file, so a stale output means the export was late: re-run the recon once the export is in.",
+    "daily-sales-report-build": "Read the build log for the first ERROR line. Most often the sales export was still being written when the build started; re-run the build from Task Scheduler once the export is complete.",
+    "weekly-supplier-scorecard": "The task has not fired this week. Check it is still enabled and that its trigger did not expire, then run it once by hand.",
+    "aged-stock-review": "The routine ran but filed no review. Open its last run in the agent app: an empty input folder or a sign-in prompt usually stops it before it writes.",
+    "invoice-exception-triage": "Check the agent app is open and signed in on the machine that runs it, then run the routine once by hand."
+  },
+  "routines": [
+    {
+      "id": "nightly-inventory-refresh",
+      "name": "Nightly inventory refresh",
+      "fleet": "windows",
+      "stream": "Inventory",
+      "task": "Nightly Inventory Refresh",
+      "output": "Reports/inventory_snapshot_{YYYY-MM-DD}.xlsx",
+      "maxAgeHours": 26,
+      "freshHours": 26,
+      "weekdayOnly": true
+    },
+    {
+      "id": "vendor-po-recon",
+      "name": "Vendor PO reconciliation",
+      "fleet": "windows",
+      "stream": "Purchasing",
+      "task": "Vendor PO Reconciliation",
+      "output": "Reports/vendor_po_recon.xlsx",
+      "maxAgeHours": 26,
+      "freshHours": 26
+    },
+    {
+      "id": "daily-sales-report-build",
+      "name": "Daily sales report build",
+      "fleet": "windows",
+      "stream": "Reporting",
+      "task": "Daily Sales Report Build",
+      "output": "Reports/daily_sales_report.html",
+      "maxAgeHours": 26,
+      "freshHours": 26,
+      "alertAfterMinutes": 0
+    },
+    {
+      "id": "weekly-supplier-scorecard",
+      "name": "Weekly supplier scorecard",
+      "fleet": "windows",
+      "stream": "Purchasing",
+      "task": "Weekly Supplier Scorecard",
+      "output": "Reports/supplier_scorecard.xlsx",
+      "maxAgeHours": 170,
+      "freshHours": 170
+    },
+    {
+      "id": "store-transfer-suggestions",
+      "name": "Store transfer suggestions",
+      "fleet": "windows",
+      "stream": "Inventory",
+      "task": "Store Transfer Suggestions",
+      "output": "Reports/transfer_suggestions.xlsx",
+      "maxAgeHours": 26,
+      "freshHours": 50,
+      "exitSkip": [2],
+      "exitNote": "no fresh aged-stock export today, deliberate skip"
+    },
+    {
+      "id": "price-file-sync",
+      "name": "Price file sync",
+      "fleet": "windows",
+      "stream": "Pricing",
+      "task": "Price File Sync",
+      "output": "Pricing/price_file.csv",
+      "maxAgeHours": 2,
+      "freshHours": 2,
+      "freshFromHour": 7,
+      "freshUntilHour": 19
+    },
+    {
+      "id": "export-archive-cleanup",
+      "name": "Export archive cleanup",
+      "fleet": "windows",
+      "stream": "Housekeeping",
+      "task": "Export Archive Cleanup",
+      "output": null,
+      "maxAgeHours": 170
+    },
+    {
+      "id": "morning-ops-briefing",
+      "name": "Morning operations briefing",
+      "fleet": "agent",
+      "stream": "Reporting",
+      "task": "morning-ops-briefing",
+      "output": "Briefings/ops_briefing_{YYYY-MM-DD}.md",
+      "maxAgeHours": 26,
+      "freshHours": 26
+    },
+    {
+      "id": "aged-stock-review",
+      "name": "Aged stock review",
+      "fleet": "agent",
+      "stream": "Inventory",
+      "task": "aged-stock-review",
+      "output": "Reviews/aged_stock_review_*.md",
+      "maxAgeHours": 26,
+      "freshHours": 26
+    },
+    {
+      "id": "invoice-exception-triage",
+      "name": "Invoice exception triage",
+      "fleet": "agent",
+      "stream": "Finance",
+      "task": "invoice-exception-triage",
+      "output": "Finance/invoice_exceptions_{YYYY-MM-DD}.md",
+      "maxAgeHours": 26,
+      "freshHours": 26
+    },
+    {
+      "id": "weekly-forecast-check",
+      "name": "Weekly forecast accuracy check",
+      "fleet": "agent",
+      "stream": "Forecasting",
+      "task": "weekly-forecast-check",
+      "output": null,
+      "maxAgeHours": 170
+    },
+    {
+      "id": "roster-refresh",
+      "name": "Agent roster refresh",
+      "fleet": "agent",
+      "stream": "Housekeeping",
+      "task": "routine-roster-refresh",
+      "output": "Roster/agent_roster_snapshot.json",
+      "maxAgeHours": 26,
+      "freshHours": 26
+    }
+  ]
+}

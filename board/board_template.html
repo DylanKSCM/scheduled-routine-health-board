@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routine Health Board</title>
+<style>
+:root{
+  --pri:#6DB33F;--pri-dk:#2D5F1B;--pri-lt:#E8F5E0;
+  --bg:#f4f6f9;--card:#fff;--txt:#1a1a2e;--txt2:#555;--bdr:#e2e8f0;
+  --shd:0 2px 8px rgba(0,0,0,.06);--r:10px;
+  --s-ok:#4CAF50;--s-warn:#FF9800;--s-fail:#f44336;--s-miss:#8e1414;--s-skip:#90a4ae;--s-off:#cbd5e1;
+}
+[data-theme=dark]{
+  --bg:#0f1117;--card:#1a1d2e;--txt:#e2e8f0;--txt2:#94a3b8;--bdr:#2d3348;
+  --shd:0 2px 8px rgba(0,0,0,.3);--pri-lt:#1a2e12;--s-off:#374151;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;font-size:14px}
+.ctr{max-width:2400px;margin:0 auto;padding:20px}
+.hdr{background:linear-gradient(135deg,var(--pri-dk),#3a7a22);color:#fff;padding:18px 24px;border-radius:var(--r);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:4px}
+.hdr-t h1{font-size:1.25rem;font-weight:700}.hdr-t p{font-size:.78rem;opacity:.9}
+.hdr-r{display:flex;align-items:center;gap:18px;font-size:.82rem}
+.hdr-s{text-align:center}.hdr-s .v{font-size:1.3rem;font-weight:700}.hdr-s .l{font-size:.68rem;opacity:.85;text-transform:uppercase}
+.tb{background:rgba(255,255,255,.2);border:none;color:#fff;padding:5px 12px;border-radius:16px;cursor:pointer;font-size:.75rem}.tb:hover{background:rgba(255,255,255,.35)}
+.fbar{position:sticky;top:0;z-index:100;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:10px 16px;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.fbar label{font-size:.7rem;font-weight:600;color:var(--txt2);text-transform:uppercase}
+.fbar select,.fbar input{font-size:.78rem;padding:4px 8px;border:1px solid var(--bdr);border-radius:6px;background:var(--card);color:var(--txt);max-width:220px}
+.fbar button{font-size:.72rem;padding:4px 12px;border:1px solid var(--bdr);border-radius:6px;background:var(--pri-lt);color:var(--pri-dk);cursor:pointer;font-weight:600}.fbar button:hover{background:var(--pri);color:#fff}
+.stit{font-size:1.1rem;font-weight:700;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.cd{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;box-shadow:var(--shd)}
+.c4g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:1100px){.c4g{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.c4g{grid-template-columns:1fr}}
+.cc .ci{font-size:1.4rem;margin-bottom:4px}
+.cc .cl{font-size:.7rem;text-transform:uppercase;color:var(--txt2);font-weight:600;letter-spacing:.4px}
+.cc .cv{font-size:1.7rem;font-weight:800;margin:3px 0}
+.cc .cg{font-size:.72rem;color:var(--txt2);margin-bottom:6px}
+.kg{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin-bottom:16px}
+@media(max-width:1400px){.kg{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:900px){.kg{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){.kg{grid-template-columns:repeat(2,1fr)}}
+.kc{text-align:center;padding:10px 5px}
+.kc .kl{font-size:.62rem;text-transform:uppercase;color:var(--txt);font-weight:800;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc .kv{font-size:1.1rem;font-weight:800}
+.kc .ks{font-size:.6rem;color:var(--txt2);margin-top:2px;font-weight:700}
+.kg1{border-left:3px solid #4CAF50}.kg2{border-left:3px solid #FF9800}.kg3{border-left:3px solid #2196F3}.kg4{border-left:3px solid #9C27B0}
+.tw{overflow-x:auto;overflow-y:auto;margin-bottom:16px;max-height:640px;border-radius:var(--r);border:1px solid var(--bdr)}
+table{width:100%;border-collapse:collapse;font-size:.72rem;table-layout:auto}
+thead th{position:sticky;top:0;z-index:2;background:var(--pri-dk);color:#fff;padding:5px 6px;text-align:center;font-weight:600;white-space:nowrap;cursor:pointer;user-select:none}
+thead th:first-child{text-align:left}
+[data-theme=dark] thead th{background:#2d4a1e}thead th:hover{background:#1a4a0e}
+td{padding:4px 6px;border-bottom:1px solid var(--bdr);white-space:nowrap;text-align:center}
+td.nc{text-align:left;font-weight:600;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+td.ar{text-align:right}
+td.wy{text-align:left;color:var(--txt2);max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tbody tr:hover{background:var(--pri-lt)}
+.pg2{background:#E8F5E9;color:#2E7D32;padding:2px 9px;border-radius:11px;font-size:.69rem;font-weight:600;display:inline-block}
+.pa2{background:#FFF3E0;color:#E65100;padding:2px 9px;border-radius:11px;font-size:.69rem;font-weight:600;display:inline-block}
+.pr2{background:#FFEBEE;color:#C62828;padding:2px 9px;border-radius:11px;font-size:.69rem;font-weight:600;display:inline-block}
+.pm2{background:#fce4e4;color:#7f1010;padding:2px 9px;border-radius:11px;font-size:.69rem;font-weight:700;display:inline-block}
+.ps2{background:#eceff1;color:#455a64;padding:2px 9px;border-radius:11px;font-size:.69rem;font-weight:600;display:inline-block}
+.po2{background:#f1f5f9;color:#64748b;padding:2px 9px;border-radius:11px;font-size:.69rem;font-weight:600;display:inline-block}
+.pu2{background:#ede9fe;color:#5b21b6;padding:2px 9px;border-radius:11px;font-size:.69rem;font-weight:600;display:inline-block}
+[data-theme=dark] .pu2{background:#2e1065;color:#c4b5fd}
+.pb2{background:#e0f2fe;color:#075985;padding:2px 9px;border-radius:11px;font-size:.69rem;font-weight:600;display:inline-block}
+[data-theme=dark] .pb2{background:#0c2a3e;color:#7dd3fc}
+[data-theme=dark] .pg2{background:#1b3a1b;color:#81C784}
+[data-theme=dark] .pa2{background:#3a2a10;color:#FFB74D}
+[data-theme=dark] .pr2{background:#3a1515;color:#EF9A9A}
+[data-theme=dark] .pm2{background:#4a1010;color:#ff9a9a}
+[data-theme=dark] .ps2{background:#263238;color:#b0bec5}
+[data-theme=dark] .po2{background:#1e293b;color:#94a3b8}
+/* --- 14-day ribbon --- */
+.rib{display:flex;gap:2px;justify-content:flex-end}
+.rc{width:13px;height:19px;border-radius:2px;background:var(--s-off);display:inline-block}
+.rc.ok{background:var(--s-ok)}.rc.warn{background:var(--s-warn)}.rc.fail{background:var(--s-fail)}
+.rc.miss{background:var(--s-miss)}.rc.skip{background:var(--s-skip)}.rc.off{background:var(--s-off)}
+.rc.unknown{background:#a78bfa}.rc.running{background:#38bdf8}
+.rc.none{background:var(--bdr)}
+.lgd{display:flex;flex-wrap:wrap;gap:16px;font-size:.7rem;color:var(--txt2);margin:-6px 0 14px 2px}
+.lgd span{display:flex;align-items:center;gap:5px}
+.lgd i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.note{font-size:.72rem;color:var(--txt2);background:var(--card);border:1px solid var(--bdr);border-left:3px solid var(--pri);border-radius:0 var(--r) var(--r) 0;padding:9px 14px;margin-bottom:14px}
+.credit{text-align:center;font-size:.7rem;color:var(--txt2);padding:18px 0 6px}
+.credit span{color:var(--pri);font-weight:700}
+</style>
+</head>
+<body>
+<div class="ctr">
+
+  <div class="hdr">
+    <div class="hdr-t">
+      <h1>Routine Health Board</h1>
+      <p id="subt">—</p>
+    </div>
+    <div class="hdr-r">
+      <div class="hdr-s"><div class="v" id="hActive">—</div><div class="l">Active</div></div>
+      <div class="hdr-s"><div class="v" id="hBad">—</div><div class="l">Need eyes</div></div>
+      <button class="tb" onclick="togTheme()">🌙 Dark Mode</button>
+    </div>
+  </div>
+
+  <div class="fbar">
+    <label>Fleet</label>
+    <select id="fFleet" onchange="render()"><option value="">All</option><option value="windows">Task Scheduler</option><option value="agent">AI-agent routines</option></select>
+    <label>Stream</label>
+    <select id="fStream" onchange="render()"><option value="">All</option></select>
+    <label>State</label>
+    <select id="fState" onchange="render()">
+      <option value="">All</option><option value="bad">Needs eyes (fail + missed + warn)</option>
+      <option value="fail">Failed</option><option value="miss">Missed</option><option value="warn">Warning</option>
+      <option value="skip">Skipped</option><option value="ok">Healthy</option><option value="off">Disabled</option>
+    </select>
+    <input id="fSearch" placeholder="Search routine…" oninput="render()">
+    <span id="fCount" style="font-size:.68rem;color:var(--txt2)"></span>
+    <button onclick="resetF()">Reset</button>
+  </div>
+
+  <div id="selfStale" style="display:none"></div>
+  <div id="rosterStale" style="display:none"></div>
+  <div id="driftWarn" style="display:none"></div>
+
+  <div class="stit">🚦 Fleet status</div>
+  <div class="c4g" id="cards"></div>
+
+  <div class="stit">📊 By stream</div>
+  <div class="kg" id="streams"></div>
+
+  <div class="stit">📅 Last 14 days</div>
+  <div class="lgd">
+    <span><i style="background:var(--s-ok)"></i>ran, clean, output fresh</span>
+    <span><i style="background:var(--s-warn)"></i>warning — stale output or soft error</span>
+    <span><i style="background:var(--s-fail)"></i>non-zero exit</span>
+    <span><i style="background:var(--s-miss)"></i>never fired</span>
+    <span><i style="background:var(--s-skip)"></i>deliberate skip (no source data)</span>
+    <span><i style="background:var(--bdr)"></i>no data collected</span>
+  </div>
+  <div class="note" id="histNote"></div>
+
+  <div class="cd tw">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="name">Routine</th>
+        <th data-k="fleet">Fleet</th>
+        <th data-k="stream">Stream</th>
+        <th data-k="sev">Verdict</th>
+        <th data-k="lastRun">Last run</th>
+        <th data-k="exitCode">Exit</th>
+        <th data-k="outAgeH">Output age</th>
+        <th data-k="nextRun">Next</th>
+        <th data-k="why">Detail</th>
+        <th style="cursor:default">14-day</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+
+  <footer class="credit">Built by <span>Dylan Krpan</span></footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const SEV = {miss:4, fail:3, warn:2, skip:1, unknown:1, ok:0, running:0, off:-1};
+const PILL = {ok:'pg2', warn:'pa2', fail:'pr2', miss:'pm2', skip:'ps2', unknown:'pu2', running:'pb2', off:'po2'};
+const LABEL = {ok:'Healthy', warn:'Warning', fail:'Failed', miss:'Missed', skip:'Skipped', unknown:'Unverified', running:'Running', off:'Disabled'};
+let sortKey = 'sev', sortDir = -1;
+
+function togTheme(){
+  const el = document.documentElement;
+  el.setAttribute('data-theme', el.getAttribute('data-theme') === 'dark' ? '' : 'dark');
+}
+function resetF(){
+  ['fFleet','fStream','fState'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fSearch').value = '';
+  render();
+}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function ribbon(id){
+  const cells = (DATA.ribbon && DATA.ribbon[id]) || [];
+  let h = '<div class="rib">';
+  for (let i = 0; i < DATA.days.length; i++){
+    const v = cells[i];
+    h += '<i class="rc ' + (v ? v : 'none') + '" title="' + DATA.days[i] + ': ' + (v ? LABEL[v] : 'no data') + '"></i>';
+  }
+  return h + '</div>';
+}
+
+function cards(){
+  const c = DATA.counts;
+  const needEyes = c.fail + c.miss + c.warn;
+  const pctOk = c.total ? Math.round(100 * c.ok / c.total) : 0;
+  const defs = [
+    ['✅','Healthy',       c.ok,    pctOk + '% of active routines', 'var(--s-ok)'],
+    ['🛑','Failed',        c.fail,  'non-zero exit on last run',    'var(--s-fail)'],
+    ['👻','Missed',        c.miss,  'no run inside the window',     'var(--s-miss)'],
+    ['⚠️','Warnings',      c.warn,  'stale output or soft error',   'var(--s-warn)']
+  ];
+  document.getElementById('cards').innerHTML = defs.map(d =>
+    '<div class="cd cc"><div class="ci">' + d[0] + '</div><div class="cl">' + d[1] + '</div>' +
+    '<div class="cv" style="color:' + d[4] + '">' + d[2] + '</div><div class="cg">' + d[3] + '</div></div>'
+  ).join('');
+  document.getElementById('hActive').textContent = c.total;
+  document.getElementById('hBad').textContent = needEyes;
+  document.getElementById('subt').textContent =
+    'Collected ' + DATA.generatedAt + ' · ' + c.total + ' active routines · ' +
+    c.skip + ' skipped · ' + c.off + ' disabled · ' + c.unwired + ' with no output check wired';
+  document.getElementById('histNote').innerHTML =
+    'Ribbon cells fill in as the collector runs — Windows task history logging is off, so days before the first collection show as “no data”. ' +
+    'AI-agent routine run times come from a roster snapshot taken ' + esc(DATA.rosterSyncedAt) +
+    ' (' + DATA.rosterAgeHours + 'h ago); the roster-refresh routine updates it.';
+
+  if (DATA.drift && DATA.drift.length){
+    const el = document.getElementById('driftWarn');
+    el.style.display = 'block';
+    el.style.cssText += 'background:#FFF3E0;color:#E65100;border:1px solid #ffcc80;border-left:4px solid #FF9800;' +
+      'border-radius:0 10px 10px 0;padding:11px 16px;margin:14px 0 4px;font-size:.78rem;font-weight:600';
+    el.textContent = DATA.drift.length + ' agent routine(s) exist in the agent app but are not on this board, so nothing is ' +
+      'watching them: ' + DATA.drift.join(', ') + '. Add them to routines.json.';
+  }
+
+  if (DATA.rosterStale){
+    const el = document.getElementById('rosterStale');
+    el.style.display = 'block';
+    el.style.cssText += 'background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd;border-left:4px solid #7c3aed;' +
+      'border-radius:0 10px 10px 0;padding:11px 16px;margin:14px 0 4px;font-size:.78rem;font-weight:600';
+    el.textContent = 'The agent roster snapshot is ' + DATA.rosterAgeHours + ' hours old. It still holds for routines ' +
+      'not yet due to fire again; for those that have since come due, only their output is checked. ' +
+      DATA.counts.unknown + ' show as Unverified because they have no output check either. ' +
+      'The daily roster-refresh routine updates this.';
+  }
+}
+
+function streams(){
+  const by = {};
+  DATA.rows.forEach(r => {
+    if (r.state === 'off') return;
+    if (!by[r.stream]) by[r.stream] = {n:0, bad:0};
+    by[r.stream].n++;
+    if (SEV[r.state] >= 2) by[r.stream].bad++;
+  });
+  const keys = Object.keys(by).sort((a,b) => by[b].bad - by[a].bad || a.localeCompare(b));
+  document.getElementById('streams').innerHTML = keys.map((k,i) => {
+    const s = by[k];
+    const cls = s.bad === 0 ? 'kg1' : (s.bad > 1 ? 'kg2' : 'kg3');
+    const col = s.bad === 0 ? 'var(--s-ok)' : (s.bad > 1 ? 'var(--s-fail)' : 'var(--s-warn)');
+    return '<div class="cd kc ' + cls + '"><div class="kl">' + esc(k) + '</div>' +
+           '<div class="kv" style="color:' + col + '">' + s.bad + '</div>' +
+           '<div class="ks">of ' + s.n + ' need eyes</div></div>';
+  }).join('');
+}
+
+function render(){
+  const fF = document.getElementById('fFleet').value;
+  const fT = document.getElementById('fStream').value;
+  const fS = document.getElementById('fState').value;
+  const q  = document.getElementById('fSearch').value.toLowerCase().trim();
+
+  let rows = DATA.rows.filter(r => {
+    if (fF && r.fleet !== fF) return false;
+    if (fT && r.stream !== fT) return false;
+    if (fS === 'bad') { if (SEV[r.state] < 2) return false; }
+    else if (fS && r.state !== fS) return false;
+    if (q && !(r.name + ' ' + r.task + ' ' + r.stream + ' ' + (r.why||'')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  rows.sort((a,b) => {
+    let x, y;
+    if (sortKey === 'sev'){ x = SEV[a.state]; y = SEV[b.state]; }
+    else { x = a[sortKey]; y = b[sortKey]; }
+    if (x == null) x = sortDir === 1 ?  Infinity : -Infinity;
+    if (y == null) y = sortDir === 1 ?  Infinity : -Infinity;
+    if (typeof x === 'string') return sortDir * x.localeCompare(y);
+    return sortDir * (x - y);
+  });
+
+  document.getElementById('tb').innerHTML = rows.map(r =>
+    '<tr>' +
+      '<td class="nc" title="' + esc(r.task) + '">' + esc(r.name) + '</td>' +
+      '<td>' + (r.fleet === 'windows' ? 'Task Sched' : 'AI agent') + '</td>' +
+      '<td>' + esc(r.stream) + '</td>' +
+      '<td><span class="' + PILL[r.state] + '">' + LABEL[r.state] + '</span></td>' +
+      '<td>' + esc(r.lastRun || '—') + '</td>' +
+      '<td>' + (r.exitCode == null ? '—' : r.exitCode) + '</td>' +
+      '<td class="ar">' + (!r.outWired ? '<span style="color:var(--txt2)">not wired</span>'
+                          : (r.outAgeH == null ? '<span class="pr2">absent</span>' : r.outAgeH + 'h')) + '</td>' +
+      '<td>' + esc(r.nextRun || '—') + '</td>' +
+      '<td class="wy" title="' + esc(r.why) + '">' + esc(r.why) + '</td>' +
+      '<td>' + ribbon(r.id) + '</td>' +
+    '</tr>'
+  ).join('');
+  document.getElementById('fCount').textContent = rows.length + ' of ' + DATA.rows.length;
+}
+
+(function init(){
+  if (!DATA){ document.body.innerHTML = '<p style="padding:40px;font-family:Segoe UI">No data — run collector/collect_routine_health.ps1 first.</p>'; return; }
+  const sel = document.getElementById('fStream');
+  Array.from(new Set(DATA.rows.map(r => r.stream))).sort().forEach(s => {
+    const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o);
+  });
+  document.querySelectorAll('#tbl thead th[data-k]').forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.getAttribute('data-k');
+      if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = (k === 'sev' ? -1 : 1); }
+      render();
+    });
+  });
+  selfCheck();
+  cards(); streams(); render();
+})();
+
+// The board's own heartbeat. A collector that quietly stops leaves a page that
+// still looks healthy, so say plainly how old this data is once it drifts.
+function selfCheck(){
+  const age = (Date.now() - new Date(DATA.generatedAt.replace(' ', 'T')).getTime()) / 36e5;
+  if (!(age > (DATA.boardStaleAfterMinutes || 45) / 60)) return;
+  const el = document.getElementById('selfStale');
+  const d = Math.round(age / 24);
+  const hrs = age < 24 ? (Math.round(age * 10) / 10) + ' hours' : d + (d === 1 ? ' day' : ' days');
+  el.style.display = 'block';
+  el.style.cssText += 'background:#FFF3E0;color:#E65100;border:1px solid #ffcc80;border-left:4px solid #FF9800;' +
+    'border-radius:0 10px 10px 0;padding:11px 16px;margin:14px 0 4px;font-size:.78rem;font-weight:600';
+  el.textContent = 'This board is ' + hrs + ' old — the collector has not run since ' + DATA.generatedAt +
+    '. Everything below describes that moment, not now. Check the "' + (DATA.collectorTask || 'collector') + '" task.';
+}
+</script>
+</body>
+</html>

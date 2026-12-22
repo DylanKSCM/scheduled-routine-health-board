@@ -1,0 +1,57 @@
+{
+  "_comment": "Synthetic demo scenario. Times are relative to the moment the demo runs (hours ago / hours from now), so the board always looks current. history: one letter per day for the 13 days before today, oldest first (o ok, w warn, f fail, m missed, s skipped, r running, u unverified, x disabled, - no data). previousState: the last decided state the alerter saw, so the demo produces both new alerts and a recovery.",
+  "rosterSyncedHoursAgo": 1,
+  "windowsTasks": [
+    { "task": "Nightly Inventory Refresh",  "state": "Ready",    "lastRunHoursAgo": 5,   "result": 0,      "nextInHours": 19 },
+    { "task": "Vendor PO Reconciliation",   "state": "Ready",    "lastRunHoursAgo": 3,   "result": 0,      "nextInHours": 21 },
+    { "task": "Daily Sales Report Build",   "state": "Ready",    "lastRunHoursAgo": 2,   "result": 1,      "nextInHours": 22 },
+    { "task": "Weekly Supplier Scorecard",  "state": "Ready",    "lastRunHoursAgo": 220, "result": 0,      "nextInHours": -52 },
+    { "task": "Store Transfer Suggestions", "state": "Ready",    "lastRunHoursAgo": 1,   "result": 2,      "nextInHours": 23 },
+    { "task": "Price File Sync",            "state": "Running",  "lastRunHoursAgo": 0.2, "result": 267009, "nextInHours": 1 },
+    { "task": "Export Archive Cleanup",     "state": "Disabled", "lastRunHoursAgo": 300, "result": 0,      "nextInHours": null }
+  ],
+  "agentRoster": [
+    { "task": "morning-ops-briefing",     "enabled": true, "schedule": "At 6:30 AM, every day",    "lastRunHoursAgo": 6,  "nextInHours": 18 },
+    { "task": "aged-stock-review",        "enabled": true, "schedule": "At 9:15 AM, weekdays",     "lastRunHoursAgo": 4,  "nextInHours": 20 },
+    { "task": "invoice-exception-triage", "enabled": true, "schedule": "At 11:00 AM, weekdays",    "lastRunHoursAgo": 40, "nextInHours": -14 },
+    { "task": "weekly-forecast-check",    "enabled": true, "schedule": "At 7:00 AM, every Monday", "lastRunHoursAgo": 30, "nextInHours": 138 },
+    { "task": "routine-roster-refresh",   "enabled": true, "schedule": "At 9:04 PM, every day",    "lastRunHoursAgo": 1,  "nextInHours": 23 },
+    { "task": "returns-followup-draft",   "enabled": true, "schedule": "At 2:00 PM, weekdays",     "lastRunHoursAgo": 5,  "nextInHours": 19 }
+  ],
+  "outputs": [
+    { "path": "Reports/inventory_snapshot_{YYYY-MM-DD}.xlsx", "ageHours": 5 },
+    { "path": "Reports/vendor_po_recon.xlsx",                 "ageHours": 74 },
+    { "path": "Reports/daily_sales_report.html",              "ageHours": 26.5 },
+    { "path": "Reports/supplier_scorecard.xlsx",              "ageHours": 220 },
+    { "path": "Reports/transfer_suggestions.xlsx",            "ageHours": 25 },
+    { "path": "Pricing/price_file.csv",                       "ageHours": 1 },
+    { "path": "Briefings/ops_briefing_{YYYY-MM-DD}.md",       "ageHours": 6 },
+    { "path": "Roster/agent_roster_snapshot.json",            "ageHours": 1 }
+  ],
+  "history": {
+    "nightly-inventory-refresh":  "--ooooooooooof",
+    "vendor-po-recon":            "--ooooooowoooo",
+    "daily-sales-report-build":   "--oooofooooooo",
+    "weekly-supplier-scorecard":  "--oooooooooooo",
+    "store-transfer-suggestions": "--oosoooososoo",
+    "price-file-sync":            "--oooooooooooo",
+    "export-archive-cleanup":     "--xxxxxxxxxxxx",
+    "morning-ops-briefing":       "--oooooooooooo",
+    "aged-stock-review":          "--ooooowoooooo",
+    "invoice-exception-triage":   "--oooooooooooo",
+    "weekly-forecast-check":      "--oooooooooooo",
+    "roster-refresh":             "--ooouoooooooo"
+  },
+  "previousState": {
+    "nightly-inventory-refresh":  "fail",
+    "vendor-po-recon":            "ok",
+    "daily-sales-report-build":   "ok",
+    "weekly-supplier-scorecard":  "ok",
+    "store-transfer-suggestions": "ok",
+    "morning-ops-briefing":       "ok",
+    "aged-stock-review":          "ok",
+    "invoice-exception-triage":   "ok",
+    "weekly-forecast-check":      "ok",
+    "roster-refresh":             "ok"
+  }
+}

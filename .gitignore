@@ -1,0 +1,16 @@
+# Never commit real exports, mail or secrets
+*.xlsx
+*.xlsb
+*.xls
+*.csv
+!/sample_data/*.csv
+*.msg
+*.eml
+.env*
+
+# Generated at run time (real boards and alerts carry real routine data)
+/demo_output/
+/output/
+/state/
+/logs/
+/workspace/

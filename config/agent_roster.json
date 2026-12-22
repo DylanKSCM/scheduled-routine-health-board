@@ -1,0 +1,11 @@
+{
+  "_comment": "Synthetic example. Snapshot of the scheduled AI-agent routines' run state. Agent apps typically keep run history in their own store rather than on disk, so a roster-refresh routine rewrites this file. Once it is older than rules.rosterStaleHours, the collector stops judging whether a routine fired once that routine has come due again, and falls back to its output check.",
+  "syncedAt": "2026-01-05T21:04:00-06:00",
+  "tasks": [
+    { "task": "morning-ops-briefing",     "enabled": true, "schedule": "At 6:30 AM, every day",       "lastRunAt": "2026-01-05T06:30:12-06:00", "nextRunAt": "2026-01-06T06:30:00-06:00" },
+    { "task": "aged-stock-review",        "enabled": true, "schedule": "At 9:15 AM, weekdays",        "lastRunAt": "2026-01-05T09:15:40-06:00", "nextRunAt": "2026-01-06T09:15:00-06:00" },
+    { "task": "invoice-exception-triage", "enabled": true, "schedule": "At 11:00 AM, weekdays",       "lastRunAt": "2026-01-05T11:00:05-06:00", "nextRunAt": "2026-01-06T11:00:00-06:00" },
+    { "task": "weekly-forecast-check",    "enabled": true, "schedule": "At 7:00 AM, every Monday",    "lastRunAt": "2026-01-05T07:00:31-06:00", "nextRunAt": "2026-01-12T07:00:00-06:00" },
+    { "task": "routine-roster-refresh",   "enabled": true, "schedule": "At 9:04 PM, every day",       "lastRunAt": "2026-01-05T21:04:00-06:00", "nextRunAt": "2026-01-06T21:04:00-06:00" }
+  ]
+}

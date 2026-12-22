@@ -1,0 +1,21 @@
+{
+  "_comment": "Paths are relative to the repo root unless absolute. base is the root that each routine's output glob in routines.json is resolved against.",
+  "base": "workspace",
+  "registry": "config/routines.json",
+  "agentRoster": "config/agent_roster.json",
+  "stateDir": "state",
+  "logDir": "logs",
+  "board": "output/routine_health_board.html",
+  "alerts": "output/ALERTS.md",
+  "collectorTaskName": "Routine Health Collector",
+  "rules": {
+    "_comment": "Example values. rosterStaleHours: past this the agent roster can no longer prove a routine fired. weekendDays + noDataDay: days the upstream source publishes nothing get 24h of grace for weekdayOnly routines.",
+    "rosterStaleHours": 3,
+    "historyDays": 21,
+    "ribbonDays": 14,
+    "logRetentionDays": 7,
+    "boardStaleAfterMinutes": 45,
+    "weekendDays": ["Saturday", "Sunday"],
+    "noDataDay": { "folder": "Exports/{YYYY}/{Mon}/{MM-DD}", "filter": "*.xlsx" }
+  }
+}
